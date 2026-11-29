@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumble Yard — Physics Sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">⛏</span><div><h1>Tumble Yard</h1><p>Physics sandbox · build it, break it, drive it</p></div></div>
+  <div class="stats" aria-label="Sandbox stats">
+    <span><b id="stat-parts">0</b> parts</span>
+    <span><b id="stat-sticks">0</b> beams</span>
+    <span><b id="stat-broken">0</b> broken</span>
+    <span><b id="stat-fps">60</b> fps</span>
+    <span class="best">Best collapse <b id="stat-best">0</b></span>
+  </div>
+</header>
+
+<main class="yard">
+ <div class="left">
+  <div class="stage">
+    <canvas id="game" aria-label="Tumble Yard physics sandbox: drag to build beams, boxes and balls, then watch them fall and collapse"></canvas>
+    <div class="overlay" id="overlay">
+      <h2 id="overlay-title">Build something. Then break it.</h2>
+      <p id="overlay-text">Drag with the Beam tool to span a bridge, drop a Tower preset, then press Play and drop a ball on it.</p>
+      <button id="overlay-start" type="button">Start building →</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="toolbar" role="toolbar" aria-label="Build tools">
+    <button type="button" data-tool="beam" class="tool active" title="Beam (1): drag to draw a beam between two points">▬ Beam</button>
+    <button type="button" data-tool="box" class="tool" title="Box (2): drag to place a wooden box">▦ Box</button>
+    <button type="button" data-tool="ball" class="tool" title="Ball (3): click to drop a ball">● Ball</button>
+    <button type="button" data-tool="wheel" class="tool" title="Wheel (4): click to drop a rolling wheel">◉ Wheel</button>
+    <button type="button" data-tool="rope" class="tool" title="Rope (5): drag to hang a rope">〰 Rope</button>
+    <button type="button" data-tool="grab" class="tool" title="Grab (6): drag parts around">✋ Grab</button>
+    <button type="button" data-tool="pin" class="tool" title="Pin (7): click a joint to pin or unpin it">📌 Pin</button>
+    <button type="button" data-tool="erase" class="tool" title="Eraser (8): click to remove parts">⌫ Erase</button>
+    <button type="button" data-tool="bomb" class="tool danger" title="Bomb (9): click to explode">💥 Bomb</button>
+    <label class="mat">Material
+      <select id="material">
+        <option value="wood">Wood</option>
+        <option value="steel">Steel</option>
+        <option value="rope">Rope</option>
+      </select>
+    </label>
+    <label class="mat">Brush <input id="brush" type="range" min="10" max="60" value="26" step="2"></label>
+  </div>
+ </div>
+
+  <div class="panels">
+    <section class="panel" aria-label="Presets">
+      <h2>Presets</h2>
+      <div class="preset-row">
+        <button type="button" data-preset="tower">🗼 Tower</button>
+        <button type="button" data-preset="bridge">🌉 Bridge</button>
+        <button type="button" data-preset="house">🏠 House</button>
+        <button type="button" data-preset="car">🚗 Car</button>
+        <button type="button" data-preset="domino">🎲 Dominoes</button>
+        <button type="button" data-preset="pyramid">🔺 Pyramid</button>
+        <button type="button" data-preset="cannon">💣 Cannon</button>
+        <button type="button" data-preset="crane">🏗 Crane</button>
+      </div>
+    </section>
+    <section class="panel" aria-label="Controls">
+      <h2>Controls</h2>
+      <div class="ctl-row">
+        <button type="button" id="btn-play">⏸ Pause</button>
+        <button type="button" id="btn-step">⏭ Step</button>
+        <button type="button" id="btn-drive">🚗 Drive car</button>
+        <button type="button" id="btn-shake">🌪 Shake</button>
+        <button type="button" id="btn-clear">🧹 Clear</button>
+      </div>
+      <div class="slider-row">
+        <label>Gravity <input id="gravity" type="range" min="0" max="200" value="100"> <b id="gravity-val">100%</b></label>
+        <label>Wind <input id="wind" type="range" min="-100" max="100" value="0"> <b id="wind-val">0</b></label>
+      </div>
+    </section>
+    <section class="panel" aria-label="Challenges">
+      <h2>Challenges</h2>
+      <ul class="challenges">
+        <li id="ch-tower">🏗 Tower taller than 400 px <span>—</span></li>
+        <li id="ch-bridge">🌉 Bridge holds 3 balls for 5 s <span>—</span></li>
+        <li id="ch-break">💥 Break 20 beams in one go <span>—</span></li>
+        <li id="ch-car">🚗 Car drives 600 px <span>—</span></li>
+      </ul>
+    </section>
+  </div>
+  <p class="hint">Drag to build · Space pauses · C clears · B bombs · G flips gravity · Undo with U. Everything runs offline, nothing leaves your browser.</p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
